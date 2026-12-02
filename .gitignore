@@ -25,6 +25,7 @@ restart_session_*
 /home/.config/kvist/zoom.json
 /home/.config/dcg/*
 /home/.config/concord/*
+/home/.config/cagent/
 
 # Plannotator runtime/state (keep config tracked)
 /home/.plannotator/*
