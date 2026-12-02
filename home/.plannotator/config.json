@@ -26,5 +26,8 @@
     "light": "rose-pine",
     "dark": "rose-pine"
   },
-  "pfmReminder": true
+  "pfmReminder": true,
+  "displayOptions": {
+    "inputMethod": "drag"
+  }
 }
