@@ -18,6 +18,7 @@ packages=(
   "npm:@czottmann/pi-automode"
   "npm:@juicesharp/rpiv-ask-user-question"
   "npm:@plannotator/pi-extension"
+  "npm:pi-subagents"
 )
 
 for pkg in "${packages[@]}"; do
