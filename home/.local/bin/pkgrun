@@ -1,13 +1,108 @@
 #!/bin/bash
-# pkgrun <script> [args...]: run a package.json script with aube. aube reads
-# and writes whichever lockfile exists on disk (pnpm-lock.yaml, package-lock.json,
-# yarn.lock, bun.lock) in place, so this is package-manager-agnostic, and it
-# auto-installs on stale state before running the script. Works in monorepo
-# packages since it runs in the current directory.
+# pkgrun — one dev-loop runner for node and .NET projects.
+#
+# node (package.json in cwd): pkgrun <script> [args...]
+#   Runs the script with aube, which reads and writes whichever lockfile is
+#   on disk in place (pnpm-lock.yaml, package-lock.json, yarn.lock,
+#   bun.lock) and auto-installs on stale state before running. No script
+#   name on a TTY opens aube's interactive script picker.
+#
+# dotnet (csproj in cwd, or the nearest .sln/.csproj above): pkgrun [args...]
+#   pkgrun                dotnet watch --project <proj>   (hot reload)
+#   pkgrun run            dotnet run --project <proj>
+#   pkgrun [args...]      dotnet watch --project <proj> run -- [args...]
+#   pkgrun run [args...]  dotnet run --project <proj> -- [args...]
+#   The runnable project is inferred: the only .csproj around, else the
+#   single runnable (Exe/Web) project of the nearest solution. With several,
+#   pick interactively with gum, or pin with -p <name-or-path>.
 
-if [ $# -eq 0 ]; then
-  echo "Usage: pkgrun <script> [args...]" >&2
-  exit 2
+set -u
+shopt -s nullglob
+
+die() { echo "pkgrun: $*" >&2; exit 1; }
+
+pin=""
+if [[ ${1:-} == -p || ${1:-} == --project ]]; then
+  [[ -n ${2:-} ]] || die "-p needs a project name or path"
+  pin="$2"
+  shift 2
 fi
 
-exec aube run "$@"
+# --- node --------------------------------------------------------------------
+has_csproj() { local f=("$1"/*.csproj); ((${#f[@]})); }
+
+if [[ -z $pin ]]; then
+  if ! has_csproj "$PWD" && [[ -f $PWD/package.json ]]; then
+    exec aube run "$@"
+  fi
+fi
+
+# --- dotnet: locate the project/solution root ---------------------------------
+if [[ -n $pin && -f $pin ]]; then
+  target="$pin"
+else
+  dir=$PWD
+  while :; do
+    if has_csproj "$dir" || compgen -G "$dir/*.sln" > /dev/null ||
+      compgen -G "$dir/*.slnx" > /dev/null; then
+      break
+    fi
+    [[ $dir == / ]] &&
+      die "no package.json in $PWD and no .sln/.csproj found in $PWD or its parents"
+    dir=$(dirname "$dir")
+  done
+
+  cands=()
+  while IFS= read -r p; do cands+=("$p"); done < <(
+    find "$dir" -name '*.csproj' \
+      -not -path '*/obj/*' -not -path '*/bin/*' -not -path '*/node_modules/*' |
+      sort
+  )
+  ((${#cands[@]})) || die "no .csproj found under $dir"
+
+  if [[ -n $pin ]]; then
+    # -p given as a name: match it against the candidates.
+    matches=()
+    for p in "${cands[@]}"; do
+      [[ $(basename "$p" .csproj) == "$pin" || $p == */$pin ]] && matches+=("$p")
+    done
+    ((${#matches[@]} == 1)) ||
+      die "no unique project matching '$pin' — have: ${cands[*]}"
+    target=${matches[0]}
+  elif ((${#cands[@]} == 1)); then
+    target=${cands[0]}
+  else
+    # Several projects: narrow to the runnable ones (Exe / Web SDK).
+    runnable=()
+    for p in "${cands[@]}"; do
+      grep -qE '<OutputType>(Exe|WinExe)</OutputType>|Microsoft\.NET\.Sdk\.Web' "$p" &&
+        runnable+=("$p")
+    done
+    ((${#runnable[@]})) || die "no runnable project found under $dir — have: ${cands[*]}"
+
+    if ((${#runnable[@]} == 1)); then
+      target=${runnable[0]}
+    elif [[ -t 2 ]]; then
+      rel=()
+      for p in "${runnable[@]}"; do rel+=("${p#"$dir"/}"); done
+      choice=$(gum choose --header "Which project?" "${rel[@]}") || exit 1
+      target="$dir/$choice"
+    else
+      # No TTY (agent/CI): fail loudly so the caller can pin with -p.
+      echo "pkgrun: several runnable projects — pick one with 'pkgrun -p <name>':" >&2
+      for p in "${runnable[@]}"; do
+        printf '  - %s\n' "$(basename "$p" .csproj)" >&2
+      done
+      exit 1
+    fi
+  fi
+fi
+
+# --- dotnet: watch (default) or run -------------------------------------------
+if [[ ${1:-} == run ]]; then
+  shift
+  (($#)) && exec dotnet run --project "$target" -- "$@"
+  exec dotnet run --project "$target"
+fi
+(($#)) && exec dotnet watch --project "$target" run -- "$@"
+exec dotnet watch --project "$target"

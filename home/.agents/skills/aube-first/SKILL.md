@@ -31,8 +31,10 @@ Most names are identical (`install`, `add`, `remove`, `update`, `run`, `exec`,
 `aube run`/`exec`/`test` check install staleness and auto-install before
 running — expected behavior, not an error.
 
-`pkgrun <script> [args...]` (`~/.local/bin/pkgrun`) is a thin wrapper over
-`aube run`; use it for the generic "run a package.json script" case.
+`pkgrun` (`~/.local/bin/pkgrun`) is the generic dev-loop runner: in a node
+project it wraps `aube run`; in a .NET project it infers the runnable
+project (gum picker or `-p <name>` when ambiguous) and wraps
+`dotnet watch`/`dotnet run`. Use it for "run the project" tasks.
 
 ## When to fall back to the real package manager
 
