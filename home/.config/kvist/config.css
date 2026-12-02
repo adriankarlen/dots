@@ -1,3 +1,10 @@
 :root {
-  --kv-font-family: "Berkeley Mono", monospace;
+  /* --kv-font-family: "Berkeley Mono", monospace; */
 }
+
+
+/* kvist:settings:start */
+:root {
+  --kv-density: 0.85;
+}
+/* kvist:settings:end */

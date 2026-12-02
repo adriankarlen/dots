@@ -1,2 +1,8 @@
+recipe = "neobrutalism"
+search = "https://kagi.com/search?q={q}"
 [layout.tabs]
 region = "left"
+
+[layout.omnibox]
+
+[input]
