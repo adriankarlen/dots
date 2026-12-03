@@ -124,6 +124,12 @@ alias x="exit"
 # at openssl@3 instead; DYLD_LIBRARY_PATH wins over the hardcoded path.
 alias sqlit="DYLD_LIBRARY_PATH=/opt/homebrew/opt/openssl@3/lib sqlit"
 
+# hunk: review a GitHub PR, e.g. `hpr 1060`. `hunk gh` ignores the gh CLI login
+# and only reads GH_TOKEN/GITHUB_TOKEN, so pass gh's token to this one command.
+hpr() {
+  GH_TOKEN=$(gh auth token) hunk gh pr "$@" -- --agent-notes
+}
+
 # shell integrations
 eval "$(zoxide init --cmd cd zsh)"
 # fzf is loaded with the plugins above (_zshrc_fzf)

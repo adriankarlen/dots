@@ -1,116 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "skill-creator": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/skill-creator/SKILL.md",
-      "skillFolderHash": "3cf9a8db32597ba3e24b584a3d696f4e11c7d7b6",
-      "installedAt": "2026-03-26T15:00:59.318Z",
-      "updatedAt": "2026-08-11T09:54:32.689Z"
-    },
-    "docker-expert": {
-      "source": "sickn33/antigravity-awesome-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/sickn33/antigravity-awesome-skills.git",
-      "skillPath": "skills/docker-expert/SKILL.md",
-      "skillFolderHash": "5e224cc06152c7e3257bfe158c7a79f1ec646680",
-      "installedAt": "2026-04-13T13:21:37.008Z",
-      "updatedAt": "2026-11-03T13:33:55.265Z"
-    },
-    "frontend-design": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/frontend-design/SKILL.md",
-      "skillFolderHash": "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6",
-      "installedAt": "2026-04-29T11:05:45.599Z",
-      "updatedAt": "2026-09-24T13:33:57.767Z"
-    },
-    "grill-me": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
-      "installedAt": "2026-08-11T09:56:50.102Z",
-      "updatedAt": "2026-08-21T09:10:28.510Z"
-    },
-    "caveman-commit": {
-      "source": "juliusbrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/juliusbrussee/caveman.git",
-      "skillPath": "skills/caveman-commit/SKILL.md",
-      "skillFolderHash": "7b600195c1d3cdd277dc608c56384c86afb7ec11",
-      "installedAt": "2026-08-26T12:27:19.493Z",
-      "updatedAt": "2026-09-24T13:34:01.106Z"
-    },
-    "review": {
-      "source": "adriankarlen/dots-fedora",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/adriankarlen/dots-fedora.git",
-      "skillPath": "home/.agents/skills/review/SKILL.md",
-      "skillFolderHash": "444985952d248a38e66f550ecc2dd7c9ad48c255",
-      "installedAt": "2026-11-30T00:00:00.000Z",
-      "updatedAt": "2026-09-24T13:34:04.838Z"
-    },
-    "pair-with-magnus": {
-      "source": "adriankarlen/dots-fedora",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/adriankarlen/dots-fedora.git",
-      "skillPath": "home/.agents/skills/pair-with-magnus/SKILL.md",
-      "skillFolderHash": "739d522cfddea265dd6c00e6d8c1d3b068e49563",
-      "installedAt": "2026-11-30T00:00:00.000Z",
-      "updatedAt": "2026-09-24T13:34:08.346Z"
-    },
-    "humanizer": {
-      "source": "blader/humanizer",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/blader/humanizer.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "0ef9fe5bc3572734fd3ae6c448fe00a30cd5dcf0",
-      "pluginName": "humanizer",
-      "installedAt": "2026-08-27T09:08:54.003Z",
-      "updatedAt": "2026-11-03T13:34:03.764Z"
-    },
-    "herdr": {
-      "source": "herdrdev/herdr",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/herdrdev/herdr.git",
-      "skillPath": "skills/herdr/SKILL.md",
-      "skillFolderHash": "2be0d86d481d1bb29c62e11ef37b78d27d01b478",
-      "installedAt": "2026-09-09T08:26:19.083Z",
-      "updatedAt": "2026-10-22T20:53:16.554Z"
-    },
-    "ketch": {
-      "source": "1broseidon/ketch",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/1broseidon/ketch.git",
-      "skillPath": "skills/ketch/SKILL.md",
-      "skillFolderHash": "f5d9c91188731d1cbd234d7b07537e3faae2977d",
-      "installedAt": "2026-09-24T13:33:28.582Z",
-      "updatedAt": "2026-11-03T13:34:05.736Z"
-    },
-    "agent-browser": {
-      "source": "vercel-labs/agent-browser",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
-      "skillPath": "skills/agent-browser/SKILL.md",
-      "skillFolderHash": "29ba9c12789b1c54ab76ad40e2472e646d141b85",
-      "installedAt": "2026-09-24T13:35:12.236Z",
-      "updatedAt": "2026-11-03T13:34:06.868Z"
-    },
-    "spp-jira-troubleshoot": {
-      "source": "spp-technology/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/spp-technology/skills.git",
-      "skillPath": "skills/shared/general/spp-jira-troubleshoot/SKILL.md",
-      "skillFolderHash": "aa71bef6dc3a5ee5bc9b6d4551f88d5d435762cd",
-      "installedAt": "2026-10-01T09:07:13.948Z",
-      "updatedAt": "2026-10-02T08:03:55.883Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -130,5 +18,117 @@
     "warp",
     "zed",
     "claude-code"
-  ]
+  ],
+  "skills": {
+    "agent-browser": {
+      "installedAt": "2026-09-24T13:35:12.236Z",
+      "skillFolderHash": "29ba9c12789b1c54ab76ad40e2472e646d141b85",
+      "skillPath": "skills/agent-browser/SKILL.md",
+      "source": "vercel-labs/agent-browser",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
+      "updatedAt": "2026-11-03T13:34:06.868Z"
+    },
+    "caveman-commit": {
+      "installedAt": "2026-08-26T12:27:19.493Z",
+      "skillFolderHash": "7b600195c1d3cdd277dc608c56384c86afb7ec11",
+      "skillPath": "skills/caveman-commit/SKILL.md",
+      "source": "juliusbrussee/caveman",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/juliusbrussee/caveman.git",
+      "updatedAt": "2026-09-24T13:34:01.106Z"
+    },
+    "docker-expert": {
+      "installedAt": "2026-04-13T13:21:37.008Z",
+      "skillFolderHash": "5e224cc06152c7e3257bfe158c7a79f1ec646680",
+      "skillPath": "skills/docker-expert/SKILL.md",
+      "source": "sickn33/antigravity-awesome-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/sickn33/antigravity-awesome-skills.git",
+      "updatedAt": "2026-11-03T13:33:55.265Z"
+    },
+    "frontend-design": {
+      "installedAt": "2026-04-29T11:05:45.599Z",
+      "skillFolderHash": "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-09-24T13:33:57.767Z"
+    },
+    "grill-me": {
+      "installedAt": "2026-08-11T09:56:50.102Z",
+      "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-08-21T09:10:28.510Z"
+    },
+    "herdr": {
+      "installedAt": "2026-09-09T08:26:19.083Z",
+      "skillFolderHash": "2be0d86d481d1bb29c62e11ef37b78d27d01b478",
+      "skillPath": "skills/herdr/SKILL.md",
+      "source": "herdrdev/herdr",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/herdrdev/herdr.git",
+      "updatedAt": "2026-10-22T20:53:16.554Z"
+    },
+    "humanizer": {
+      "installedAt": "2026-08-27T09:08:54.003Z",
+      "pluginName": "humanizer",
+      "skillFolderHash": "0ef9fe5bc3572734fd3ae6c448fe00a30cd5dcf0",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/blader/humanizer.git",
+      "updatedAt": "2026-11-03T13:34:03.764Z"
+    },
+    "ketch": {
+      "installedAt": "2026-09-24T13:33:28.582Z",
+      "skillFolderHash": "f5d9c91188731d1cbd234d7b07537e3faae2977d",
+      "skillPath": "skills/ketch/SKILL.md",
+      "source": "1broseidon/ketch",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/1broseidon/ketch.git",
+      "updatedAt": "2026-11-03T13:34:05.736Z"
+    },
+    "pair-with-magnus": {
+      "installedAt": "2026-11-30T00:00:00.000Z",
+      "skillFolderHash": "739d522cfddea265dd6c00e6d8c1d3b068e49563",
+      "skillPath": "home/.agents/skills/pair-with-magnus/SKILL.md",
+      "source": "adriankarlen/dots-fedora",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/adriankarlen/dots-fedora.git",
+      "updatedAt": "2026-09-24T13:34:08.346Z"
+    },
+    "review": {
+      "installedAt": "2026-11-30T00:00:00.000Z",
+      "skillFolderHash": "444985952d248a38e66f550ecc2dd7c9ad48c255",
+      "skillPath": "home/.agents/skills/review/SKILL.md",
+      "source": "adriankarlen/dots-fedora",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/adriankarlen/dots-fedora.git",
+      "updatedAt": "2026-09-24T13:34:04.838Z"
+    },
+    "skill-creator": {
+      "installedAt": "2026-03-26T15:00:59.318Z",
+      "skillFolderHash": "3cf9a8db32597ba3e24b584a3d696f4e11c7d7b6",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-08-11T09:54:32.689Z"
+    },
+    "spp-jira-troubleshoot": {
+      "installedAt": "2026-10-01T09:07:13.948Z",
+      "skillFolderHash": "aa71bef6dc3a5ee5bc9b6d4551f88d5d435762cd",
+      "skillPath": "skills/shared/general/spp-jira-troubleshoot/SKILL.md",
+      "source": "spp-technology/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/spp-technology/skills.git",
+      "updatedAt": "2026-10-02T08:03:55.883Z"
+    }
+  },
+  "version": 3
 }
