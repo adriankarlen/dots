@@ -56,14 +56,22 @@ thickness = 20.0
 spacing = 1.0
 
 [virtual_workspaces]
-enabled = true
+# Default is "global": one numbered list shared by all displays, each workspace
+# pinned to a single display. Preferences are set in workspace_rules below.
+mode = "global"
 default_workspace_count = 5
-auto_assign_windows = true
-preserve_focus_per_workspace = true
 workspace_auto_back_and_forth = false
 reapply_app_rules_on_title_change = false
 
-workspace_rules = []
+workspace_rules = [
+  # prefer the rightmost display (external monitor placed right of the laptop),
+  # fall back to the built-in display (e.g. laptop only)
+  { workspace = "browse", display = ["right", "builtin"] },
+  { workspace = "code", display = ["right", "builtin"] },
+  { workspace = "coms", display = ["right", "builtin"] },
+  { workspace = "music", display = ["right", "builtin"] },
+  { workspace = "misc", display = ["right", "builtin"] },
+]
 
 workspace_names = ["browse", "code", "coms", "music", "misc"]
 
