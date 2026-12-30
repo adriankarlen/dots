@@ -1,8 +1,9 @@
-recipe = "neobrutalism"
+recipe = "modern"
 search = "https://kagi.com/search?q={q}"
+colorscheme = "rose-pine"
 [layout.tabs]
 region = "left"
 
 [layout.omnibox]
-
-[input]
+region = "floating"
+address-in-tabs = true
