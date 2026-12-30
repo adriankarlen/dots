@@ -1,6 +1,6 @@
 {
   "autoMode": {
-    "classifierModel": "anthropic-vertex/claude-haiku-5-5",
+    "classifierModel": "openai-codex/gpt-6-luna",
     "classifierReasoningLevel": "low",
     "allowInsideWorkingDirectory": true,
     "deniedPaths": [
