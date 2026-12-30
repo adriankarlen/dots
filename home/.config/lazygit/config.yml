@@ -1,5 +1,7 @@
 git:
   overrideGpg: true
+  diffRenderers:
+    - command: delta --paging=never --{{colorScheme}} --features={{colorScheme}} --syntax-theme=none
 gui:
   showNumstatInFilesView: true
   skipRewordInEditorWarning: true

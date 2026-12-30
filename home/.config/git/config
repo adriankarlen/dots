@@ -1,0 +1,23 @@
+; vim: ft=gitconfig
+[include]
+  path = ./themes/rose-pine.gitconfig
+
+[pull]
+  rebase = false
+
+[core]
+  pager = delta
+
+[interactive]
+  diffFilter = delta --color-only
+
+[delta]
+  navigate = true
+
+[merge]
+  conflictStyle = zdiff3
+
+[alias]
+  oops = reset
+[init]
+  defaultBranch = main

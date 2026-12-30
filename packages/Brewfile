@@ -1,15 +1,13 @@
 # Taps
 tap "acsandmann/tap"
-tap "asmvik/formulae"
 tap "atlassian/acli"
 tap "felixkratz/formulae"
 tap "gromgit/brewtils"
 tap "jandedobbeleer/oh-my-posh"
-tap "koekeishiya/formulae"
 tap "sst/tap"
 
-
 # Shell & Core Utils
+brew "git"
 brew "bash"
 brew "fd"
 brew "fzf"
@@ -96,6 +94,7 @@ cask "sf-symbols"
 cask "slack"
 cask "spotify"
 cask "zed"
+cask "mos"
 
 # Microsoft
 cask "copilot-cli"

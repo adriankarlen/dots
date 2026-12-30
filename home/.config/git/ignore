@@ -1,4 +1,5 @@
-# Global git ignore (git reads ~/.config/git/ignore by default).
+.DS_Store
+*.bak
 
 # mise: personal per-repo overrides, never committed to team repos
 mise.local.toml
