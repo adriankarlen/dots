@@ -26,6 +26,7 @@ restart_session_*
 /home/.config/dcg/*
 /home/.config/concord/*
 /home/.config/cagent/
+/home/.config/storybook/*
 
 # Plannotator runtime/state (keep config tracked)
 /home/.plannotator/*
